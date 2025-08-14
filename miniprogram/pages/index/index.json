@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "潮玩妙妙屋",
+  "usingComponents": {
+    "cloud-tip-modal": "/components/cloudTipModal/index"
+  }
+}

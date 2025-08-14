@@ -1,0 +1,5 @@
+<view class="ip-card" bindtap="onTap">
+  <image class="bg" src="{{bgUrl}}" mode="aspectFill" lazy-load />
+  <view class="shade"></view>
+  <image class="logo" src="{{logoUrl}}" mode="widthFix" lazy-load />
+</view>

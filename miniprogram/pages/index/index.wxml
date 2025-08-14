@@ -1,0 +1,6 @@
+<view class="page">
+  <view class="center">
+    <image class="img" src="/images/logo.png" mode="aspectFit" /> 
+      <view class="btn" hover-class="btn--hover" bindtap="login">点击进入</view>
+  </view>
+</view>
