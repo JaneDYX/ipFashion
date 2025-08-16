@@ -13,7 +13,6 @@
   top: 10rpx;
   width: 32px;
   height: 32px;
-  /* background-color: red; */
 }
 .install_tip_detail {
   position: fixed;
@@ -48,8 +47,6 @@
   background-color: rgba(0,0,0,0.1);
   width: 40%;
   text-align: center;
-  /* height: 90rpx; */
-  /* line-height: 90rpx; */
   border-radius: 10rpx;
   margin: 0 auto;
 }

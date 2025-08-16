@@ -1,2 +1,60 @@
 <!--pages/ipDetail/ipDetail.wxml-->
-<text>pages/ipDetail/ipDetail.wxml</text>
+<view class="page">
+    <block wx:if="{{doc.logoUrl}}">
+      <image class="brand" src="{{doc.logoUrl}}" mode="widthFix" lazy-load="true" />
+    </block>
+    <block wx:else>
+      <view class="brand brand--placeholder"></view>
+    </block>
+
+
+  <!-- 橙色描边分组卡片 -->
+  <view class="frame" style="background-image:url({{bgUrl}});">
+  <scroll-view class="content" scroll-y catch-move="true">
+    <view wx:if="{{doc.slogan}}" class="slogan">{{doc.slogan}}</view>
+
+    <video wx:if="{{videoSrc}}" class="video" src="{{videoSrc}}"
+           controls show-mute-btn enable-play-gesture />
+
+    <view class="title">IP简介</view>
+    <view class="desc">{{doc.description}}</view>
+  </scroll-view>
+</view>
+
+  <view class="frame-spacer"></view>
+  
+  <view class="cta-wrap">
+    <button class="cta" hover-class="none" bindtap="goNearby">
+    <text class="cta-underline">附近门店</text>
+    </button>
+  </view>
+
+  <!-- 弹窗 -->
+  <view wx:if="{{showExitPoll}}" class="mask" catchtouchmove="true">
+  <view class="modal">
+    <view class="modal-close" bindtap="cancelExit">×</view>
+
+    <view wx:if="{{step===1}}">
+      <view class="q-title">你会选择这个 IP 吗？</view>
+      <view class="btn-row">
+        <button class="btn yes" bindtap="chooseYes">会</button>
+        <button class="btn no" bindtap="chooseNo">暂时不会</button>
+      </view>
+    </view>
+
+    <view wx:elif="{{step===2}}">
+      <view class="q-title">没选择的主要原因是？</view>
+      <view class="chips">
+        <view wx:for="{{reasonOptions}}" wx:key="*" class="chip {{selectedReasons.indexOf(item)>-1?'on':''}}"
+              data-val="{{item}}" bindtap="toggleReason">{{item}}</view>
+      </view>
+      <textarea class="other"
+                placeholder="其他想说的…（可不填）"
+                maxlength="200"
+                value="{{otherText}}"
+                bindinput="onOtherInput"/>
+      <button class="btn submit" bindtap="submitNo">提交并返回</button>
+    </view>
+  </view>
+  </view>
+</view>

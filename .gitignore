@@ -12,3 +12,8 @@ $RECYCLE.BIN/
 
 # Node.js
 node_modules/
+
+# ssh
+/eval "$(ssh-agent -s)"
+/eval "$(ssh-agent -s)".pub
+/uploadCloudFunction.sh

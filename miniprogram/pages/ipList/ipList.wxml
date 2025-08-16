@@ -1,5 +1,8 @@
-<view class="ip-card" bindtap="onTap">
-  <image class="bg" src="{{bgUrl}}" mode="aspectFill" lazy-load />
-  <view class="shade"></view>
-  <image class="logo" src="{{logoUrl}}" mode="widthFix" lazy-load />
+<view class="page">
+  <block wx:for="{{list}}" wx:key="_id">
+    <view class="ip-card" data-id="{{item._id}}" bindtap="onTap">
+      <image class="img" src="{{item.imgUrl}}" mode="aspectFit" lazy-load="true" style="background:#F9F6F2"/>
+      <view class="shade"></view>
+    </view>
+  </block>
 </view>

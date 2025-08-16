@@ -1,2 +1,44 @@
-<!--pages/mapNearby/mapNearby.wxml-->
-<text>pages/mapNearby/mapNearby.wxml</text>
+<view class="page">
+  <!-- 工具栏：搜索 + 筛选 -->
+  <view class="toolbar">
+    <view class="search">
+      <input class="search-input"
+             placeholder="搜索门店关键词（例：Labubu 潮玩）"
+             value="{{keywordInput}}"
+             confirm-type="search"
+             bindinput="onInput"
+             bindconfirm="onSearchConfirm" />
+      <text wx:if="{{keywordInput}}" class="clear" bindtap="clear">×</text>
+    </view>
+
+    <view class="filters">
+      <picker mode="selector" range="{{radiusTexts}}" value="{{radiusIdx}}" bindchange="onRadiusChange">
+        <view class="pill">{{radiusTexts[radiusIdx]}}</view>
+      </picker>
+
+      <view class="pill {{sortMode==='distance'?'active':''}}" data-mode="distance" bindtap="setSort">按距离</view>
+      <view class="pill {{sortMode==='rank'?'active':''}}" data-mode="rank" bindtap="setSort">按人气</view>
+
+      <view class="pill" bindtap="recenter">重定位</view>
+      <view class="pill" bindtap="chooseCenter">选位置</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">正在为你查找…</view>
+  <view wx:elif="{{list.length===0}}" class="empty">附近暂无结果，换个关键词或扩大半径试试</view>
+
+  <view wx:for="{{list}}" wx:key="id" class="item" bindtap="openMap" data-index="{{index}}">
+    <view class="name">{{item.title}}</view>
+    <view class="addr">{{item.address}}</view>
+    <view class="meta">
+      <text class="distance">{{item._distanceText}}</text>
+      <text class="nav">查看地图 ›</text>
+    </view>
+  </view>
+  <view class="cta-spacer"></view>
+    <view wx:if="{{!surveyDone}}" class="cta-fixed">
+      <button class="cta" hover-class="none" bindtap="goNearby">
+      <text class="cta-underline">问卷调查</text>
+      </button>
+    </view>
+</view>

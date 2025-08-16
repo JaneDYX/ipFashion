@@ -2,7 +2,6 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #F9F6F2;
   padding: 0 0 env(safe-area-inset-bottom); 
   box-sizing: border-box;
 }
