@@ -1,1 +1,54 @@
-/* pages/survey/survey.wxss */
+page,.page{ background:#F9F6F2; min-height:100vh; }
+
+/* 顶部安全区+整体内边距 */
+.page{
+  padding: calc(16rpx + env(safe-area-inset-top)) 24rpx 40rpx;
+  box-sizing: border-box;
+}
+
+/* Logo：居中、宽度自适应，不会被盖住 */
+.brand{ width:240rpx; display:block; margin:0 auto 0; border-radius:16rpx;}
+
+/* 卡片 */
+.frame{
+  margin: 36rpx 0 24rpx;
+  padding: 28rpx;
+  border: 4rpx solid #FF7801;
+  border-radius: 24rpx;
+  background:#fffdfa;
+}
+
+.title{ text-align:center; font-size:36rpx; font-weight:700; margin-top:8rpx; }
+.tips-line{ width:60%; height:6rpx; background:#FF7801; border-radius:6rpx; margin:12rpx auto 30rpx; }
+
+.dim{ margin:24rpx 0 40rpx; }
+.dim-name{ font-size:32rpx; margin-bottom:18rpx; }
+.scale{ display:flex; align-items:center; justify-content:space-between; padding:0 8rpx; }
+
+.dot{ box-sizing:border-box; border-width:4rpx; border-style:solid; }
+.dot.pos{ border-color:#0d963b; }
+.dot.neu{ border-color:#606670; }
+.dot.neg{ border-color:#422169; }
+
+/* 选中：实心且同色 */
+.dot.sel.pos{ background:#22b07e; border-color:#22b07e; }
+.dot.sel.neu{ background:#8f98a6; border-color:#8f98a6; }
+.dot.sel.neg{ background:#7A56A6; border-color:#7A56A6; }
+.dot.sel{ transform:scale(1.06); transition:transform .12s; }
+
+.legend{ display:flex; justify-content:space-between; color:#222; margin:8rpx 8rpx 24rpx; }
+.legend .left{ color:#22b07e; }
+.legend .right{ color:#7A56A6; text-align:right; }
+
+/* 提交按钮：水平居中 */
+.submit{
+  width: 280rpx; height: 82rpx;
+  display:block; margin: 24rpx auto 40rpx;
+  line-height:82rpx; text-align:center;
+  color:#fff; font-weight:700; font-size:28rpx;
+  border-radius:56rpx;
+  background: linear-gradient(180deg,#FF7801 0%,#ff6a00 100%);
+  box-shadow:0 8rpx 0 #4D2114, 0 16rpx 32rpx rgba(255,106,0,0.25);
+  border:2rpx solid #3a2d22;
+}
+.btn--hover{ transform: translateY(4rpx); }

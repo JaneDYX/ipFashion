@@ -1,36 +1,42 @@
-<!--pages/ipDetail/ipDetail.wxml-->
-<view class="page">
-    <block wx:if="{{doc.logoUrl}}">
-      <image class="brand" src="{{doc.logoUrl}}" mode="widthFix" lazy-load="true" />
-    </block>
-    <block wx:else>
-      <view class="brand brand--placeholder"></view>
-    </block>
-
-
-  <!-- 橙色描边分组卡片 -->
-  <view class="frame" style="background-image:url({{bgUrl}});">
-  <scroll-view class="content" scroll-y catch-move="true">
-    <view wx:if="{{doc.slogan}}" class="slogan">{{doc.slogan}}</view>
-
-    <video wx:if="{{videoSrc}}" class="video" src="{{videoSrc}}"
-           controls show-mute-btn enable-play-gesture />
-
-    <view class="title">IP简介</view>
-    <view class="desc">{{doc.description}}</view>
-  </scroll-view>
+<!-- 自定义导航 -->
+<view class="nav">
+  <view class="nav-back" bindtap="onBackTap">‹</view>
+  <view class="nav-title">{{doc.name || ''}}</view>
 </view>
+<view class="nav-spacer"></view>
 
-  <view class="frame-spacer"></view>
-  
-  <view class="cta-wrap">
-    <button class="cta" hover-class="none" bindtap="goNearby">
-    <text class="cta-underline">附近门店</text>
-    </button>
+<!-- 可视区（从导航底到屏幕底，内部用 Flex 布局） -->
+<view class="viewport">
+  <block wx:if="{{doc.logoUrl}}">
+    <image class="brand" src="{{doc.logoUrl}}" mode="widthFix" lazy-load="true" />
+  </block>
+  <block wx:else>
+    <view class="brand brand--placeholder"></view>
+  </block>
+
+  <!-- 橙色描边卡片（非固定，内部 scroll） -->
+  <view class="frame" style="background-image:url({{bgUrl}});">
+    <scroll-view class="content" scroll-y catch-move="true">
+      <view wx:if="{{doc.slogan}}" class="slogan">{{doc.slogan}}</view>
+      <video wx:if="{{videoSrc}}"
+             class="video"
+             src="{{videoSrc}}"
+             controls show-mute-btn enable-play-gesture />
+      <view class="title">IP简介</view>
+      <view class="desc">{{doc.description}}</view>
+    </scroll-view>
   </view>
 
-  <!-- 弹窗 -->
-  <view wx:if="{{showExitPoll}}" class="mask" catchtouchmove="true">
+  <!-- 底部按钮（只保留这一处） -->
+  <view class="footer-fixed">
+    <button class="cta" hover-class="none" bindtap="goNearby">
+      <text class="cta-underline">附近门店</text>
+    </button>
+  </view>
+</view>
+
+<!-- 退出问答弹窗 -->
+<view wx:if="{{showExitPoll}}" class="mask" catchtouchmove="true">
   <view class="modal">
     <view class="modal-close" bindtap="cancelExit">×</view>
 
@@ -45,16 +51,13 @@
     <view wx:elif="{{step===2}}">
       <view class="q-title">没选择的主要原因是？</view>
       <view class="chips">
-        <view wx:for="{{reasonOptions}}" wx:key="*" class="chip {{selectedReasons.indexOf(item)>-1?'on':''}}"
+        <view wx:for="{{reasonOptions}}" wx:key="*this"
+              class="chip {{selectedReasons.indexOf(item)>-1?'on':''}}"
               data-val="{{item}}" bindtap="toggleReason">{{item}}</view>
       </view>
-      <textarea class="other"
-                placeholder="其他想说的…（可不填）"
-                maxlength="200"
-                value="{{otherText}}"
-                bindinput="onOtherInput"/>
-      <button class="btn submit" bindtap="submitNo">提交并返回</button>
+      <textarea class="other" placeholder="其他想说的…（可不填）"
+                maxlength="200" value="{{otherText}}" bindinput="onOtherInput"/>
+      <view class="btn submit" hover-class="btn--hover" bindtap="submitNo">提交并返回</view>
     </view>
-  </view>
   </view>
 </view>

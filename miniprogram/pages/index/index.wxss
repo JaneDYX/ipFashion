@@ -13,6 +13,7 @@
   flex-direction: column; 
   transform: translateY(-4vh);
 }
+
 .img{
   height: 320rpx;
   width: 270rpx;
@@ -23,6 +24,7 @@
 .btn {
   width: 280rpx;
   height: 82rpx;
+  margin-bottom: 20rpx;
   line-height: 82rpx;
   text-align: center;
   color: #fff;
@@ -35,3 +37,6 @@
 }
 
 .btn--hover{ transform: translateY(4rpx); }
+
+.hint{ text-align:center; color:#999; margin-top:16rpx; font-size:24rpx; }
+

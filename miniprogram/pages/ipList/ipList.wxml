@@ -1,8 +1,15 @@
-<view class="page">
+<!-- 给它固定高度 + 开启纵向滚动 + 正确的“触底加载”事件 -->
+<scroll-view
+  class="list"
+  scroll-y
+  bindscrolltolower="onScrollToLower"
+  lower-threshold="120"
+>
   <block wx:for="{{list}}" wx:key="_id">
     <view class="ip-card" data-id="{{item._id}}" bindtap="onTap">
       <image class="img" src="{{item.imgUrl}}" mode="aspectFit" lazy-load="true" style="background:#F9F6F2"/>
       <view class="shade"></view>
     </view>
   </block>
-</view>
+</scroll-view>
+

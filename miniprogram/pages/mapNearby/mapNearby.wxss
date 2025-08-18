@@ -1,7 +1,24 @@
-.page{ background:#fff; padding:24rpx 24rpx 40rpx; }
+/* 页面改为 flex 纵向布局 */
+.page{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
 
-.toolbar{ position:sticky; top:0; z-index:2; background:#fff; padding-bottom:12rpx; }
-.search{ position:relative; }
+/* 内容区：可滚动 */
+.content{
+  flex: 1;                      
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 24rpx 24rpx 0;       
+  box-sizing: border-box;
+}
+
+/* 工具栏 sticky */
+.toolbar{ position: sticky; top: 0; z-index: 2; background: #fff; padding-bottom: 12rpx; }
+.search{ position: relative; margin-top: 12rpx; }
+.city-bar{ margin-top: 10rpx; }
 .search-input{
   height:72rpx; line-height:72rpx; padding:0 72rpx 0 24rpx;
   background:#f6f7f9; border-radius:12rpx; font-size:28rpx;
@@ -9,57 +26,38 @@
 .clear{ position:absolute; right:16rpx; top:0; bottom:0; display:flex; align-items:center; font-size:40rpx; color:#bbb; }
 
 .filters{ display:flex; flex-wrap:wrap; gap:12rpx; margin-top:12rpx; }
-.pill{
-  padding:10rpx 18rpx; border:1rpx solid #eee; border-radius:999rpx; font-size:24rpx; color:#333;
-}
+.pill{ padding:10rpx 18rpx; border:1rpx solid #eee; border-radius:999rpx; font-size:24rpx; color:#333; }
 .pill.active{ color:#FF7801; border-color:#FF7801; }
+.pill-cta{ color:#FF7801; border-color:#FF7801; font-weight:600; }
 
 .loading,.empty{ text-align:center; color:#888; padding:48rpx 0; }
-
 .item{ padding:22rpx 0; border-bottom:1rpx solid #f0f0f0; }
 .name{ font-size:32rpx; font-weight:600; margin-bottom:6rpx; }
 .addr{ color:#666; font-size:26rpx; line-height:1.6; }
 .meta{ margin-top:8rpx; display:flex; justify-content:space-between; color:#999; }
 .distance{ color:#333; }
 .nav{ color:#FF7801; }
-/* 文字按钮：无背景、无边框、橙色文字 */
-.cta-fixed{
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  /* 兼容 iOS 安全区：env / constant 两种都写 */
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-bottom: constant(safe-area-inset-bottom);
-  padding-top: 12rpx;
-  background: #fff;          /* 半透明也行：rgba(255,255,255,.96) */
-  text-align: center;
-  z-index: 100;              /* 盖住列表 */
+.select-pill{
+  height:72rpx; line-height:72rpx;
+  padding:0 24rpx;
+  background:#f6f7f9;
+  border-radius:12rpx;
+  font-size:28rpx;
+  color:#333;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.select-pill .arrow{ color:#999; margin-left:16rpx; }
+/* 底部 footer：自然吸底，兼容安全区 */
+.footer{
+  flex: 0 0 auto;
+  background: #fff;
+  text-align:center;
+  padding: 12rpx 0;
+  padding-bottom: calc(12rpx + env(safe-area-inset-bottom));
   box-shadow: 0 -6rpx 12rpx rgba(0,0,0,0.04);
 }
 
-/* 用来把列表最后一项顶上来，不被 fixed 挡住 */
-.cta-spacer{
-  height: 88rpx;             /* 文字按钮区域高度 */
-  height: calc(88rpx + env(safe-area-inset-bottom));
-  height: calc(88rpx + constant(safe-area-inset-bottom));
-}
-
-.cta{
-  /* 按钮保持100%宽度以便居中内部文字 */
-  width:100%;
-  background:transparent;
-  border:0;
-  border-radius:0;
-  padding:0;
-  line-height:1.2;
-  text-align:center;
-}
+/* 文字按钮（沿用你现有样式） */
+.cta{ width:100%; background:transparent; border:0; border-radius:0; padding:0; line-height:1.2; text-align:center; }
 .cta::after{ border:none; }
-
-.cta-underline{
-  display:inline-block;       /* 只包住文字 */
-  color:#FF7801;
-  border-bottom:4rpx solid #FF7801;
-  padding-bottom:2rpx;
-}
-.survey-sticky{ position:sticky; bottom:0; background:#fff; padding:12rpx 0; }
-.survey-btn{ width:90%; margin:0 auto; background:#FF7801; color:#fff; border-radius:12rpx; }
+.cta-underline{ display:inline-block; color:#FF7801; border-bottom:4rpx solid #FF7801; padding-bottom:2rpx; }

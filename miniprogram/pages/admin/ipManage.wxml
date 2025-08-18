@@ -1,0 +1,64 @@
+<view class="page">
+  <!-- 顶部工具栏 -->
+  <view class="toolbar">
+    <input class="search" placeholder="搜索 IP 名称…" value="{{keyword}}"
+           bindinput="onKeywordInput" confirm-type="search" bindconfirm="onSearchConfirm" />
+    <button class="btn" size="mini" bindtap="openCreate">+ 新建</button>
+    <button class="btn ghost" size="mini" bindtap="refresh">刷新</button>
+  </view>
+
+  <!-- 列表：scroll-view 无限加载 -->
+  <scroll-view class="list" scroll-y bindscrolltolower="onScrollToLower" lower-threshold="160">
+    <block wx:for="{{list}}" wx:key="_id">
+      <view class="row">
+        <image class="logo" src="{{item._imgThumb || item.imgUrl}}" mode="aspectFill"/>
+        <view class="info">
+          <view class="name">{{item.name}}</view>
+          <view class="meta">order: {{item.order}}　更新: {{item._updatedAtFmt || ''}}</view>
+        </view>
+        <view class="ops">
+          <button size="mini" bindtap="openEdit" data-id="{{item._id}}">编辑</button>
+          <button size="mini" type="warn" bindtap="remove" data-id="{{item._id}}">删除</button>
+        </view>
+      </view>
+    </block>
+
+    <view class="loading" wx:if="{{loading}}">加载中…</view>
+    <view class="loading" wx:if="{{done && list.length===0}}">没有数据</view>
+    <view class="loading" wx:if="{{done && list.length>0}}">已到底</view>
+    <view class="spacer"></view>
+  </scroll-view>
+
+  <!-- 抽屉表单：新建/编辑 -->
+  <view wx:if="{{showForm}}" class="drawer" catchtouchmove="true">
+    <view class="panel">
+      <view class="title">{{form._id ? '编辑 IP' : '新建 IP'}}</view>
+
+      <input class="f" placeholder="名称 *" value="{{form.name}}" data-k="name" bindinput="onFormInput"/>
+      <input class="f" placeholder="Slogan" value="{{form.slogan}}" data-k="slogan" bindinput="onFormInput"/>
+      <textarea class="f" placeholder="介绍" value="{{form.description}}" data-k="description" bindinput="onFormInput"/>
+
+      <view class="row2">
+        <button size="mini" bindtap="pickImage" data-k="logoUrl">上传 Logo</button>
+        <text class="u">{{form.logoUrl}}</text>
+      </view>
+      <view class="row2">
+        <button size="mini" bindtap="pickImage" data-k="bgUrl">上传 背景</button>
+        <text class="u">{{form.bgUrl}}</text>
+      </view>
+      <view class="row2">
+        <button size="mini" bindtap="pickImage" data-k="imgUrl">上传 列表图</button>
+        <text class="u">{{form.imgUrl}}</text>
+      </view>
+      <view class="row2">
+        <button size="mini" bindtap="pickVideo" data-k="videoUrl">上传 视频</button>
+        <text class="u">{{form.videoUrl}}</text>
+      </view>
+
+      <view class="actions">
+        <button type="primary" bindtap="save">保存</button>
+        <button bindtap="closeForm">取消</button>
+      </view>
+    </view>
+  </view>
+</view>

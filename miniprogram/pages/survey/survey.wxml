@@ -1,2 +1,41 @@
-<!--pages/survey/survey.wxml-->
-<text>pages/survey/survey.wxml</text>
+<view class="page">
+
+<!-- 顶部 Logo（可选） -->
+<block wx:if="{{logo}}">
+  <image class="brand" src="{{logo}}" mode="widthFix" />
+</block>
+
+<!-- 橙色描边卡片 -->
+<view class="frame">
+  <view class="title">请对这个产品评分</view>
+  <view class="tips-line"></view>
+
+  <!-- 维度列表 -->
+  <block wx:for="{{dims}}" wx:key="key" wx:for-item="dim">
+    <view class="dim">
+      <view class="dim-name">{{dim.label}}</view>
+      <view class="scale">
+        <block wx:for="{{levelSizes}}" wx:for-item="size" wx:for-index="lidx" wx:key="lidx">
+  <view
+    class="dot {{classes[lidx]}} {{selected[dim.key]===lidx ? 'sel' : ''}}"
+    style="width:{{size}}rpx;height:{{size}}rpx;border-radius:{{size}}rpx"
+    data-key="{{dim.key}}"
+    data-lidx="{{lidx}}"
+    bindtap="choose"
+  ></view>
+</block>
+
+      </view>
+    </view>
+  </block>
+
+  <!-- 端点标签 -->
+  <view class="legend">
+    <text class="left">非常喜欢</text>
+    <text class="right">完全没有促进我购买</text>
+  </view>
+</view>
+
+<!-- 提交按钮 -->
+<view class="submit" hover-class="btn--hover" bindtap="submit">提交</view>
+</view>

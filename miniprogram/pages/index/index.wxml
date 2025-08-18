@@ -1,6 +1,9 @@
 <view class="page">
   <view class="center">
-    <image class="img" src="/images/logo.png" mode="aspectFit" /> 
+    <image class="img" src="{{logo}}" mode="aspectFit" /> 
       <view class="btn" hover-class="btn--hover" bindtap="login">点击进入</view>
+  </view>
+  <view class="hint" wx:if="{{checked}}">
+    <text>{{ isAdmin ? '管理员身份' : '普通用户' }}</text>
   </view>
 </view>
