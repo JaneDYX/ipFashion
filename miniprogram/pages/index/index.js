@@ -88,82 +88,82 @@ async function createIfNotExists(docRef, openid) {
 
 
 
-Page({
-  data: {
-    isAdmin: false,
-    checked: false,    
-    myOpenid: '',
-    logo: ''
-  },
+// Page({
+//   data: {
+//     isAdmin: false,
+//     checked: false,    
+//     myOpenid: '',
+//     logo: ''
+//   },
 
-  onLoad() {
-    this.loadLogo();
-  },
+//   onLoad() {
+//     this.loadLogo();
+//   },
 
-  async onShow() {
-    this.checkAdmin();
-  },
+//   async onShow() {
+//     this.checkAdmin();
+//   },
 
-  async loadLogo() {
-    try {
-      const url = await this.toUsableUrl(CLOUD_LOGO_FILE_ID);
-      this.setData({ logo: url || '/images/logo.png' });
-    } catch (e) {
-      console.warn('load logo failed:', e);
-      this.setData({ logo: '/images/logo.png' });
-    }
-  },
+//   async loadLogo() {
+//     try {
+//       const url = await this.toUsableUrl(CLOUD_LOGO_FILE_ID);
+//       this.setData({ logo: url || '/images/logo.png' });
+//     } catch (e) {
+//       console.warn('load logo failed:', e);
+//       this.setData({ logo: '/images/logo.png' });
+//     }
+//   },
 
-  async toUsableUrl(u) {
-    if (!u) return '';
-    const s = String(u).replace(/^http:/, 'https:');
-    if (s.startsWith('cloud://')) {
-      const { fileList } = await wx.cloud.getTempFileURL({ fileList: [s] });
-      return fileList?.[0]?.tempFileURL || '';
-    }
-    return s;
-  },
+//   async toUsableUrl(u) {
+//     if (!u) return '';
+//     const s = String(u).replace(/^http:/, 'https:');
+//     if (s.startsWith('cloud://')) {
+//       const { fileList } = await wx.cloud.getTempFileURL({ fileList: [s] });
+//       return fileList?.[0]?.tempFileURL || '';
+//     }
+//     return s;
+//   },
 
-  async login() {
-    try {
-      const { result } = await wx.cloud.callFunction({ name: 'login' }); 
-      const openid = result?.openid;
-      if (!openid) throw new Error('no openid');
+//   async login() {
+//     try {
+//       const { result } = await wx.cloud.callFunction({ name: 'login' }); 
+//       const openid = result?.openid;
+//       if (!openid) throw new Error('no openid');
 
-      wx.setStorageSync('openid', openid);
+//       wx.setStorageSync('openid', openid);
 
-      await ensureSetting(openid);
+//       await ensureSetting(openid);
 
-      const isAdmin = SUPER_ADMINS.includes(openid);
+//       const isAdmin = SUPER_ADMINS.includes(openid);
 
-      if (!isAdmin) {
-        return this.goto('user');
-      }
+//       if (!isAdmin) {
+//         return this.goto('user');
+//       }
 
-      wx.showActionSheet({
-        itemList: ['进入管理界面', '进入普通界面'],
-        success: ({ tapIndex }) => this.goto(tapIndex === 0 ? 'admin' : 'user')
-      });
-    } catch (err) {
-      console.error('login failed:', err);
-      wx.showToast({ title: '登录失败', icon: 'error' });
-    }
-  },
+//       wx.showActionSheet({
+//         itemList: ['进入管理界面', '进入普通界面'],
+//         success: ({ tapIndex }) => this.goto(tapIndex === 0 ? 'admin' : 'user')
+//       });
+//     } catch (err) {
+//       console.error('login failed:', err);
+//       wx.showToast({ title: '登录失败', icon: 'error' });
+//     }
+//   },
 
-  async checkAdmin() {
-    try {
-      const { result } = await wx.cloud.callFunction({ name: 'login' });
-      const openid = result?.openid || '';
-      const isAdmin = SUPER_ADMINS.includes(openid);
-      this.setData({ isAdmin, myOpenid: openid, checked: true });
-    } catch (e) {
-      console.warn('isAdmin check failed', e);
-      this.setData({ isAdmin: false, checked: true });
-    }
-  },
+//   async checkAdmin() {
+//     try {
+//       const { result } = await wx.cloud.callFunction({ name: 'login' });
+//       const openid = result?.openid || '';
+//       const isAdmin = SUPER_ADMINS.includes(openid);
+//       this.setData({ isAdmin, myOpenid: openid, checked: true });
+//     } catch (e) {
+//       console.warn('isAdmin check failed', e);
+//       this.setData({ isAdmin: false, checked: true });
+//     }
+//   },
 
-  goto(mode) {
-    const url = mode === 'admin' ? ADMIN_PAGE : NORMAL_PAGE;
-    wx.navigateTo({ url });
-  }
-});
+//   goto(mode) {
+//     const url = mode === 'admin' ? ADMIN_PAGE : NORMAL_PAGE;
+//     wx.navigateTo({ url });
+//   }
+// });
